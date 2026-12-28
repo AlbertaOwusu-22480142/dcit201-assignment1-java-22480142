@@ -5,6 +5,7 @@
 public class NotificationTest {
 
     public static void main(String[] args) {
+    
         NotificationService service = new NotificationService();
 
         String longMessage = "Reminder: all students must submit the programming assignment on Sakai before the deadline. "

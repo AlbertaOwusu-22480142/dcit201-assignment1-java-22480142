@@ -141,6 +141,45 @@ Run-time polymorphism is shown when `calculatePay()`, `getRole()` and `toString(
 
 Each employee prints the correct role because Java uses the object's actual type at run time, not the array type.
 
+## Question 4: Abstraction
+
+### How to Run
+
+```
+cd q4-abstraction
+javac *.java
+java NotificationTest
+```
+
+### Output
+
+```
+SMS to 0240000001: Lectures begin on Monday. (GHS 0.05)
+Email to student@st.ug.edu.gh: Your assignment results are no... (GHS 0.0)
+Push to tok_abc12345: Quiz starts at 10am. (GHS 0.0)
+Failed: invalid SMS recipient 12345
+Failed: invalid Email recipient student.com
+Failed: invalid Push recipient abc123
+SMS to 0240000002: Reminder: all students must su... (GHS 0.1)
+Total cost: GHS 0.15
+SMS to 0240000001 scheduled for 2027-01-05 09:00
+Email to student@st.ug.edu.gh scheduled for 2027-01-05 09:00
+SMS to 0240000002 scheduled for 2027-01-05 09:00
+```
+
+### Answer
+
+```
+NotificationTest.java:8: error: Notification is abstract; cannot be instantiated
+        new Notification("0240000001", "Hi");
+        ^
+1 error
+```
+
+The error occurs because `Notification` is an abstract class, so an object cannot be created directly from it. It has methods without a body, which each subclass must provide.
+
+`Notification` is an abstract class because every channel shares the same fields, constructor and `send()` method. `Schedulable` is an interface because it describes an ability that only some channels have. SMS and email can be scheduled, but push notifications cannot.
+
 ## AI Use
 
-I used ChatGPT and Claude to explain concepts,correct my grammer, check my Q1,Q2,Q3 code, and help with errors, testing and Git. 
+I used ChatGPT and Claude to explain concepts,correct my grammer, check my Q1,Q2,Q3,Q4 code, and help with errors, testing and Git. 
