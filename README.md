@@ -2,7 +2,7 @@
 
 Name: Alberta Abena Dentaa Owusu  
 Student ID: 22480142  
-Repository:https://github.com/AlbertaOwusu-22480142/dcit201-assignment1-java-22480142.git
+Repository: https://github.com/AlbertaOwusu-22480142/dcit201-assignment1-java-22480142.git
 ## How to Run
 
 ### Question 1: Encapsulation
@@ -55,6 +55,58 @@ There is no `getPin()` method because the PIN is confidential information. Allow
 **What could go wrong if balance were public?**  
 If the balance were public, other classes could change it directly without following the wallet's rules. For example, someone could increase their balance without depositing money or set it to a negative amount. This would compromise the security and reliability of the wallet.
 
+## Question 2: Inheritance
+
+### How to Run
+
+```
+cd q2-inheritance
+javac *.java
+java VehicleTest
+```
+
+### Output
+
+```
+Reg: GW-4821-26 | Capacity: 14 | Route: Circle - Madina
+Fare for 20 km: GHS 21.0
+
+Reg: GR-2156-25 | Capacity: 4 | A/C: Yes
+Fare for 20 km: GHS 40.8
+
+Reg: GT-7392-24 | Capacity: 50 | Company: VIP Jeoun
+Fare for 20 km: GHS 65.0
+
+Reg: AS-6048-26 | Capacity: 30 | Company: STC | Wi-Fi: Yes
+Fare for 20 km: GHS 120.0
+
+Trotro registration: GW-4821-26
+Taxi capacity: 4
+Bus company: VIP Jeoun
+```
+
+### Class Hierarchy
+
+```
+Vehicle
+├── Trotro
+├── Taxi
+└── IntercityBus
+    └── VipBus
+```
+
+### Overriding getRegistrationNumber() in Taxi
+
+```
+Taxi.java:26: error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+        public String getRegistrationNumber() {
+                      ^
+  overridden method is final
+1 error
+```
+
+The error occurs because `getRegistrationNumber()` is declared `final` in `Vehicle`. A final method is inherited by subclasses but cannot be overridden, so every vehicle returns its registration number the same way.
+
 ## AI Use
 
-I used ChatGPT and Claude to explain Java concepts, check my code, and help with grammer, errors and Github. 
+I used ChatGPT and Claude to explain concepts, check my Q1,Q2 code, and help with errors, testing and Git. 
